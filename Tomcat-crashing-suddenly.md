@@ -1,28 +1,30 @@
 Faced an issue where Tomcat crashes with 15 min of the application being up and put on performance test. As an initial analysis, we have looked at the Tomcat logs and found nothing. But at this point of time I know that, if it is in case of a Docker instance, if there is no RAM memory available, the instance which is demanding the memory will get killed. But the instance which we were testing is a VM. With the help of the tools to run the performance testing, came to know that the Heap and the Memory are not utilized to the fullest, which means, neither the Heap nor the Memory are the issue to get killed.
 
 To enable further debugging, we have added the below JVM arguments:
--XX:ErrorFile=/var/log/java/java_error%p.log
--XX:OnError="gcore %p; dbx - %p"
+``-XX:ErrorFile=/var/log/java/java_error%p.log``
+``-XX:OnError="gcore %p; dbx - %p"``
 
 Actaully 'OnError' parameter didn't work, as we have a custom Tomcat.sh script, where the JVM arguments are defined separately within "". So to make it working added the 'OnError' parameter separately to the command which starts the Tomcat.
 
 So after adding the above JVM arguments, we have triggered the test and as expected, the Tomcat instance has crashed.
 
-To debug the issue, started search for the files /var/log/java/java_error%p.log and didn't find the file. Then started searching for hs_err*.pid file, which was not there under Tomcat/logs folder.
-find / -name "hs_err"
+To debug the issue, started search for the files ****/var/log/java/java_error%p.log**** and didn't find the file. Then started searching for ****hs_err*.pid**** file, which was not there under Tomcat/logs folder.
+``find / -name "hs_err"``
 
 Also failed to find the core file as well.
-#find / -name "core" -ls
-#ls -l /dev/core
-#ls -l /var/lib/systemd/coredump/
+``#find / -name "core" -ls``
+``#ls -l /dev/core``
+``#ls -l /var/lib/systemd/coredump/``
 
 Used the below command to get the core file pattern, which did not help much.
-cat /proc/sys/kernel/core_pattern
+``cat /proc/sys/kernel/core_pattern``
 
 Then while searching for similar issues, can through the below command, 
-cat /var/log/messages
+``cat /var/log/messages``
 which I have piped to a file.
-cat /var/log/messages > messages.txt
+``cat /var/log/messages > messages.txt``
+***
+
 
 Below extract from the above file, gave information about the OOM and the killing the Tomcat PID (process) ==>
 
@@ -213,3 +215,9 @@ Apr 10 12:10:00 devplab5ap1 kernel: Killed process 14829 (java) total-vm:1485184
 After looking at the different parameters, found the the available SWAP memory was 2 Gb and the available was 0K, which I felt could be the root cause of the issue. The SWAP is 5 times less than the Memory.
 
 But before that to confirm myself, also checked in other VM instances, and found that in those instance the SWAP was more than the Memory and it is set to Memory + 2 Gb.
+***
+
+***
+
+***
+> > > > 
