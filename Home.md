@@ -1,1 +1,1 @@
-The wiki pages are more to help me with future references.
+The pages are more for my reference.
