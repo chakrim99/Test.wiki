@@ -23,7 +23,6 @@ Then while searching for similar issues, can through the below command,
 ``cat /var/log/messages``
 which I have piped to a file.
 ``cat /var/log/messages > messages.txt``
-***
 
 
 Below extract from the above file, gave information about the OOM and the killing the Tomcat PID (process) ==>
@@ -215,9 +214,3 @@ Apr 10 12:10:00 devplab5ap1 kernel: Killed process 14829 (java) total-vm:1485184
 After looking at the different parameters, found the the available SWAP memory was 2 Gb and the available was 0K, which I felt could be the root cause of the issue. The SWAP is 5 times less than the Memory.
 
 But before that to confirm myself, also checked in other VM instances, and found that in those instance the SWAP was more than the Memory and it is set to Memory + 2 Gb.
-***
-
-***
-
-***
-> > > > 
