@@ -1,1 +1,1 @@
-Welcome to the Test wiki!
+The wiki pages are more to help me with future references.
