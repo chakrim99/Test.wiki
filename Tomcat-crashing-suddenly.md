@@ -24,6 +24,8 @@ Then while searching over internet for similar issues, came across the below com
 which I have piped to a file.  
 ``cat /var/log/messages > messages.txt``
 
+With the latest OS looks like /var/log/**messages** does not exist any more. The logs are being written to /var/log/kern.log  
+``cat /var/log/kern.log > kern.log``
 
 Below extract from the above file, gave information about the OOM and the killing the Tomcat PID (process) ==>
 ```txt
